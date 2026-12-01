@@ -17,6 +17,7 @@ const SECTION_TITLES: Record<NavSection, string> = {
   integrations: 'Slack & Jira',
   analytics: 'Custom Analytics',
   audit: 'Audit Logs',
+  guide: 'Usage Guide',
 };
 
 export function TopBar({

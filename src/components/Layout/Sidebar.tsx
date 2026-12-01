@@ -2,6 +2,7 @@ import {
   Activity,
   BarChart3,
   Bell,
+  BookOpen,
   GitBranch,
   Layers,
   ShieldCheck,
@@ -27,6 +28,7 @@ const NAV_ITEMS: { id: NavSection; label: string; icon: typeof Activity }[] = [
   { id: 'integrations', label: 'Slack & Jira', icon: Bell },
   { id: 'analytics', label: 'Custom Analytics', icon: BarChart3 },
   { id: 'audit', label: 'Audit Logs', icon: ShieldCheck },
+  { id: 'guide', label: 'Usage Guide', icon: BookOpen },
 ];
 
 export function Sidebar({

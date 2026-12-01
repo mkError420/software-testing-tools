@@ -10,6 +10,7 @@ import { CustomAnalyticsView } from './components/Views/CustomAnalyticsView';
 import { NotificationsView } from './components/Views/NotificationsView';
 import { OverviewView } from './components/Views/OverviewView';
 import { SuitesDevicesView } from './components/Views/SuitesDevicesView';
+import { UsageGuideView } from './components/Views/UsageGuideView';
 import {
   ASSETS,
   INITIAL_AUDIT_LOGS,
@@ -492,7 +493,8 @@ export default function App() {
               onFileJiraBug={(run, testCase) =>
                 setJiraModalState({ open: true, run, testCase })
               }
-              onNavigateToAudit={() => setActiveSection('audit')}
+              onNavigate={setActiveSection}
+              onOpenRunModal={() => setShowRunModal(true)}
               onExportSuccess={(fmt) => {
                 appendAuditLog('Reports', 'Info', `Exported ${fmt} report`, 'Exports / Test Runs', {
                   format: fmt,
@@ -760,6 +762,14 @@ export default function App() {
                 });
                 showToast(`Downloaded ${fmt} compliance export`);
               }}
+            />
+          )}
+
+          {activeSection === 'guide' && (
+            <UsageGuideView
+              onNavigate={setActiveSection}
+              onOpenRunModal={() => setShowRunModal(true)}
+              isRunningLive={Boolean(activeExecution)}
             />
           )}
         </main>

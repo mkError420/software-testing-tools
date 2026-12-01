@@ -4,7 +4,8 @@ export type NavSection =
   | 'cicd'
   | 'integrations'
   | 'analytics'
-  | 'audit';
+  | 'audit'
+  | 'guide';
 
 export type EngineType = 'playwright' | 'appium';
 

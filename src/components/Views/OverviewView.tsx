@@ -1,4 +1,6 @@
 import {
+  ArrowRight,
+  BookOpen,
   Bug,
   ChevronDown,
   ChevronRight,
@@ -26,6 +28,7 @@ import {
   ActiveExecutionState,
   EngineType,
   JiraIssue,
+  NavSection,
   TestCaseResult,
   TestRun,
 } from '../../types/suite';
@@ -39,7 +42,8 @@ interface OverviewViewProps {
   onStopExecution: () => void;
   onRerunSuite: (run: TestRun) => void;
   onFileJiraBug: (run: TestRun, testCase: TestCaseResult) => void;
-  onNavigateToAudit: () => void;
+  onNavigate: (section: NavSection) => void;
+  onOpenRunModal: () => void;
   onExportSuccess: (format: string) => void;
 }
 
@@ -50,8 +54,11 @@ export function OverviewView({
   onStopExecution,
   onRerunSuite,
   onFileJiraBug,
+  onNavigate,
+  onOpenRunModal,
   onExportSuccess,
 }: OverviewViewProps) {
+  const [showGuide, setShowGuide] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [engineFilter, setEngineFilter] = useState<'all' | EngineType>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'passed' | 'failed' | 'flaky'>('all');
@@ -133,18 +140,188 @@ export function OverviewView({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            exportRunsToJUnitXml(runs);
-            onExportSuccess('JUnit XML');
-          }}
-          className="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-        >
-          <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Export JUnit XML</span>
-        </button>
+        <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowGuide((v) => !v)}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+          >
+            <BookOpen className="w-4 h-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+            <span>{showGuide ? 'Hide Guide' : 'Usage Guide'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              exportRunsToJUnitXml(runs);
+              onExportSuccess('JUnit XML');
+            }}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+          >
+            <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Export JUnit XML</span>
+          </button>
+        </div>
       </div>
+
+      {/* Interactive Quick-Start Usage Guideline */}
+      {showGuide && (
+        <section
+          aria-label="How to Use Veritas Suite"
+          className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
+        >
+          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-display font-semibold text-slate-900 dark:text-slate-100">
+                Quick-Start Guideline
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Follow this six-step workflow to run cross-platform Playwright and Appium tests, wire CI/CD alerts, and track quality compliance.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowGuide(false)}
+              className="self-start sm:self-auto text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 whitespace-nowrap"
+            >
+              Collapse
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 divide-y md:divide-y-0 md:gap-px bg-slate-200 dark:bg-slate-800">
+            <div className="bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100">
+                  01. Select Browsers & Devices
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Enable Playwright browsers (Chromium, WebKit, Firefox) and Appium native devices (iOS/Android), or edit JSON W3C capabilities and register new test specs.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('suites')}
+                className="inline-flex items-center gap-1.5 self-start text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+              >
+                <span>Open Suites & Devices</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100">
+                  02. Launch a Live Test Run
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Choose a Git branch, environment, and target matrix to stream real-time Playwright and Appium execution logs, pass/fail counters, and progress directly on this dashboard.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenRunModal}
+                disabled={Boolean(activeExecution)}
+                className="inline-flex items-center gap-1.5 self-start text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline disabled:opacity-50 whitespace-nowrap"
+              >
+                <span>{activeExecution ? 'Suite Running…' : 'Launch Run Suite'}</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100">
+                  03. Inspect Traces & File Bugs
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Expand any build below to inspect failing assertions, step-by-step command timelines, captured web/mobile screenshots, and file pre-filled Jira bugs in one click.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (runs[0]) {
+                    setExpandedRunId(runs[0].id);
+                    if (runs[0].cases[0]) setSelectedCaseId(runs[0].cases[0].id);
+                  }
+                  document.getElementById('recent-runs-section')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-1.5 self-start text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+              >
+                <span>Inspect Latest Build</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100">
+                  04. Connect CI/CD & Reports
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Generate sharded YAML configs for GitHub Actions, GitLab CI, Jenkins, or CircleCI, trigger pipeline runs, schedule digests, or download HTML, JUnit XML, CSV, and JSON reports.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('cicd')}
+                className="inline-flex items-center gap-1.5 self-start text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+              >
+                <span>Configure CI/CD & Reports</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100">
+                  05. Route Slack & Jira Alerts
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Define channel rules for failure or flakiness alerts, dispatch live Slack test messages, set auto-bug creation policies, and track Jira defect statuses from Open to Resolved.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('integrations')}
+                className="inline-flex items-center gap-1.5 self-start text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+              >
+                <span>Open Slack & Jira Hub</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100">
+                  06. Customize Analytics & Audit
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Build custom team dashboards by toggling and reordering metric widgets, then review or export immutable SOC2/ISO-27001 audit logs capturing every workspace action.
+                </p>
+              </div>
+              <div className="flex items-center gap-3 text-xs font-medium">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('analytics')}
+                  className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+                >
+                  <span>Analytics</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+                <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('audit')}
+                  className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+                >
+                  <span>Audit Logs</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {activeExecution && (
         <section
@@ -398,7 +575,10 @@ export function OverviewView({
       </section>
 
       {/* High-Density Test Runs Table & Expandable Diagnostics */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+      <section
+        id="recent-runs-section"
+        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden scroll-mt-20"
+      >
         <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <h2 className="text-base font-display font-semibold text-slate-900 dark:text-slate-100">
