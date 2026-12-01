@@ -1,0 +1,6 @@
+{
+  "name": "Veritas Suite",
+  "description": "Universal cross-platform test automation suite supporting Playwright web and Appium native mobile testing, real-time execution dashboards, CI/CD pipelines, Slack and Jira alerts, compliance audit logs, and customizable analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
