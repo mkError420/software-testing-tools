@@ -1,5 +1,6 @@
 import { ArrowRight, Play } from 'lucide-react';
 import { NavSection } from '../../types/suite';
+import { WalkthroughVideoPlayer } from '../Guide/WalkthroughVideoPlayer';
 
 interface UsageGuideViewProps {
   onNavigate: (section: NavSection) => void;
@@ -106,7 +107,7 @@ export function UsageGuideView({
             How to Use Veritas Suite
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Step-by-step operational guide for running Playwright web and Appium mobile automation, CI/CD pipelines, alerts, and compliance reporting.
+            Watch the full guided walkthrough or follow the six-step reference below for Playwright web and Appium mobile automation.
           </p>
         </div>
 
@@ -120,6 +121,12 @@ export function UsageGuideView({
           <span>{isRunningLive ? 'Suite Running…' : 'Try a Live Run'}</span>
         </button>
       </div>
+
+      <WalkthroughVideoPlayer
+        onNavigate={onNavigate}
+        onOpenRunModal={onOpenRunModal}
+        isRunningLive={isRunningLive}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {GUIDE_STEPS.map((item) => (
